@@ -139,6 +139,16 @@ const projectsList = [
     liveUrl: "https://weather-github.vercel.app/",
     githubUrl: "https://github.com/Dawoodrajpoot-1856/weather-github",
   },
+  {
+    id: 7,
+    title: "Wedding Themes app",
+    description:
+      "Any type of wedding cards are available here.Animated cards and simple cards available",
+    image: "/Themes.png",
+    tags: ["Next.js", "Animation", "Tailwind CSS"],
+    liveUrl: "https://wedding-themes-app.vercel.app/",
+    githubUrl: "https://github.com/Dawoodrajpoot-1856/Wedding-Theme-app",
+  },
 ];
 
 const Projects = () => {
