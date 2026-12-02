@@ -2,151 +2,148 @@
 
 import Link from "next/link";
 import React from "react";
-import { ArrowRight, Code2, Sparkles, Terminal } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
+import { Fraunces, DM_Sans } from "next/font/google";
+
+const display = Fraunces({ subsets: ["latin"], weight: ["600", "700"] });
+const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"] });
+
+/*
+  Palette
+  paper   #F5F0FF  soft lilac page
+  ink     #25204A  deep indigo (text + outlines)
+  sun     #FFC93C  marigold
+  pink    #FF8FB1  rose
+  mint    #9FE5CB  mint
+  violet  #B9A7FF  lavender
+*/
+
+const stack = [
+  { name: "Next.js", bg: "bg-[#FFC93C]" },
+  { name: "React", bg: "bg-[#9FE5CB]" },
+  { name: "TypeScript", bg: "bg-[#B9A7FF]" },
+  { name: "Tailwind CSS", bg: "bg-[#FF8FB1]" },
+];
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100vh-73px)] flex items-center justify-center overflow-hidden bg-slate-950 text-white px-6 py-16"
+      className={`${body.className} relative min-h-[calc(100vh-73px)] flex items-center overflow-hidden bg-[#F5F0FF] text-[#25204A] px-6 py-16`}
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(37,32,74,0.14) 1.2px, transparent 1.2px)",
+        backgroundSize: "24px 24px",
+      }}
     >
-      {/* Background Glows */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 w-full">
-        {/* Left Column - Text Content */}
-        <div className="lg:col-span-7 flex flex-col items-start gap-6">
-          {/* Availability Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-cyan-400 text-xs font-medium backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-            <span>Available for new projects</span>
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        {/* Left: text */}
+        <div className="lg:col-span-7 flex flex-col items-start gap-7">
+          <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#25204A] bg-white px-4 py-1.5 text-sm font-medium shadow-[3px_3px_0_0_#25204A]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#2FBF8F]" />
+            Open for new projects
           </div>
 
-          {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15]">
-            Building high performance <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 bg-clip-text text-transparent">
-              Websites
-            </span>
+          <h1
+            className={`${display.className} text-5xl sm:text-7xl font-bold leading-[1.05] tracking-tight`}
+          >
+            Hi, I&apos;m Dawood. I build websites people enjoy using.
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
-            Hi, I&apos;m{" "}
-            <span className="text-white font-semibold">Dawood</span>. A Web
-            Developer focused on crafting clean code, responsive interfaces, and
-            scalable modern web applications.
+          <p className="max-w-xl text-lg leading-relaxed text-[#25204A]/75">
+            Web developer from Bahawalpur with 2.5 years of experience. I turn
+            designs into fast, responsive Next.js sites, and I like tracking
+            down the bugs nobody else wants to touch.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
               href="/Projects"
-              className="px-6 py-3 rounded-xl font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all duration-200 shadow-lg shadow-cyan-500/20 flex items-center gap-2 group active:scale-95"
+              className="group inline-flex items-center gap-2 rounded-xl border-2 border-[#25204A] bg-[#FFC93C] px-6 py-3 font-bold shadow-[4px_4px_0_0_#25204A] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#25204A] active:translate-y-0.5 active:shadow-[2px_2px_0_0_#25204A]"
             >
-              View My Work
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              See my work
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/contact-us"
-              className="px-6 py-3 rounded-xl font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all duration-200 active:scale-95"
+              className="inline-flex items-center rounded-xl border-2 border-[#25204A] bg-white px-6 py-3 font-bold shadow-[4px_4px_0_0_#25204A] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#25204A] active:translate-y-0.5 active:shadow-[2px_2px_0_0_#25204A]"
             >
-              Get In Touch
+              Say hello
             </Link>
           </div>
 
-          {/* Tech Stack Bar */}
-          <div className="pt-6 border-t border-slate-800/80 w-full flex items-center gap-6 text-slate-400 text-xs font-mono">
-            <span className="text-slate-500 font-sans">TECH STACK:</span>
-            <div className="flex flex-wrap items-center gap-3 text-slate-300">
-              <span className="hover:text-cyan-400 transition-colors">
-                Next.js
+          <div className="flex flex-wrap items-center gap-3 pt-4">
+            <span className="mr-1 text-sm font-medium text-[#25204A]/60">
+              I work with
+            </span>
+            {stack.map((t) => (
+              <span
+                key={t.name}
+                className={`${t.bg} rounded-full border-2 border-[#25204A] px-3.5 py-1 text-sm font-bold`}
+              >
+                {t.name}
               </span>
-              <span>•</span>
-              <span className="hover:text-cyan-400 transition-colors">
-                React
-              </span>
-              <span>•</span>
-              <span className="hover:text-cyan-400 transition-colors">
-                TypeScript
-              </span>
-              <span>•</span>
-              <span className="hover:text-cyan-400 transition-colors">
-                Tailwind CSS
-              </span>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Column - Interactive Code Card */}
+        {/* Right: browser sticker card */}
         <div className="lg:col-span-5 w-full">
-          <div className="relative rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl backdrop-blur-xl overflow-hidden group">
-            {/* Window Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-950/70 border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-                <span>developer.ts</span>
-              </div>
-              <div className="w-10" />
+          <div className="relative mx-auto w-full max-w-md">
+            {/* years badge */}
+            <div className="absolute -left-4 -top-9 z-20 flex h-28 w-28 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-[#25204A] bg-[#FF8FB1] shadow-[4px_4px_0_0_#25204A]">
+              <span
+                className={`${display.className} text-4xl font-bold leading-none`}
+              >
+                2.5
+              </span>
+              <span className="mt-1 text-xs font-bold leading-tight text-center">
+                years of
+                <br />
+                real work
+              </span>
             </div>
 
-            {/* Code Output */}
-            <div className="p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-4">
-              <div>
-                <span className="text-cyan-400">const</span>{" "}
-                <span className="text-blue-300">developer</span>{" "}
-                <span className="text-slate-400">=</span>{" "}
-                <span className="text-cyan-400">&#123;</span>
-              </div>
-
-              <div className="pl-4 space-y-1 text-slate-300">
-                <div>
-                  <span className="text-slate-400">name:</span>{" "}
-                  <span className="text-amber-300">
-                    &quot;Dawood Rajpoot&quot;
-                  </span>
-                  ,
+            {/* browser window */}
+            <div className="rotate-2 overflow-hidden rounded-2xl border-2 border-[#25204A] bg-white shadow-[10px_10px_0_0_#25204A]">
+              <div className="flex items-center gap-3 border-b-2 border-[#25204A] bg-[#FFC93C] px-4 py-3">
+                <div className="flex gap-1.5">
+                  <span className="h-3 w-3 rounded-full border-2 border-[#25204A] bg-white" />
+                  <span className="h-3 w-3 rounded-full border-2 border-[#25204A] bg-white" />
+                  <span className="h-3 w-3 rounded-full border-2 border-[#25204A] bg-white" />
                 </div>
-                <div>
-                  <span className="text-slate-400">role:</span>{" "}
-                  <span className="text-amber-300">
-                    &quot;Full Stack Developer&quot;
-                  </span>
-                  ,
-                </div>
-                <div>
-                  <span className="text-slate-400">specialty:</span>{" "}
-                  <span className="text-amber-300">
-                    &quot;Modern Web Applications&quot;
-                  </span>
-                  ,
-                </div>
-                <div>
-                  <span className="text-slate-400">status:</span>{" "}
-                  <span className="text-emerald-400">
-                    &quot;Open for opportunities&quot;
-                  </span>
+                <div className="flex-1 truncate rounded-full border-2 border-[#25204A] bg-white px-3 py-0.5 text-xs font-medium">
+                  dawoodrajpoot-portfolio.vercel.app
                 </div>
               </div>
 
-              <div>
-                <span className="text-cyan-400">&#125;</span>;
-              </div>
+              <div className="space-y-4 p-5">
+                <div className="space-y-2">
+                  <div className="h-4 w-2/3 rounded-full bg-[#25204A]" />
+                  <div className="h-3 w-1/2 rounded-full bg-[#25204A]/25" />
+                </div>
 
-              <div className="pt-2 text-slate-500">
-                <span className="text-cyan-400">&gt;</span>{" "}
-                developer.buildProjects()
-              </div>
+                <div className="relative flex h-32 items-center justify-center rounded-xl border-2 border-[#25204A] bg-[#B9A7FF]">
+                  <Star
+                    className="h-12 w-12 fill-[#FFC93C] stroke-[#25204A]"
+                    strokeWidth={2}
+                  />
+                  <span className="absolute bottom-2 right-3 text-xs font-bold">
+                    hero section
+                  </span>
+                </div>
 
-              <div className="flex items-center gap-2 text-emerald-400 bg-emerald-950/30 p-2.5 rounded border border-emerald-900/50 text-xs">
-                <Code2 className="w-4 h-4 shrink-0" />
-                <span>Ready to transform your ideas into reality.</span>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="h-16 rounded-lg border-2 border-[#25204A] bg-[#9FE5CB]" />
+                  <div className="h-16 rounded-lg border-2 border-[#25204A] bg-[#FF8FB1]" />
+                  <div className="h-16 rounded-lg border-2 border-[#25204A] bg-[#FFC93C]" />
+                </div>
               </div>
+            </div>
+
+            {/* bottom sticker */}
+            <div className="absolute -bottom-6 -right-2 z-20 rotate-3 rounded-full border-2 border-[#25204A] bg-[#9FE5CB] px-4 py-2 text-sm font-bold shadow-[4px_4px_0_0_#25204A]">
+              Fast, clean &amp; responsive
             </div>
           </div>
         </div>

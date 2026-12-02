@@ -133,7 +133,7 @@ const About = () => {
               </div>
               <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
                 <p className="text-2xl font-extrabold text-emerald-400">
-                  Intern
+                  Employ{" "}
                 </p>
                 <p className="text-xs text-slate-400 font-mono mt-1">
                   at Codiea.io
